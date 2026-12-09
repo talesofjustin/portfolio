@@ -101,7 +101,8 @@ async function fromSanity(): Promise<Content> {
       desc: d.desc || '',
       video: film || undefined,
       bg: hero || undefined,
-      stills: stills.length ? stills : hero ? [hero] : [],
+      // no stills yet: the film's (or first cut's) Bunny thumbnail stands in, so a project can go online before it is finished
+      stills: stills.length ? stills : hero ? [hero] : film ? [film + '-poster'] : deliverables[0] ? [deliverables[0][0] + '-poster'] : [],
       med,
       work: d.work || 'Commercial',
       kind: d.kind || '',
